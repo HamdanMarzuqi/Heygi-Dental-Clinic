@@ -10,7 +10,7 @@ Website landing page resmi **Heygi Dental** (*Nyaman • Profesional • Terjang
 
 Sebelum menulis atau memodifikasi kode, baca dokumen berikut sesuai urutan:
 
-1. [`rules.md`](./rules.md) — disiplin kerja, kejujuran data, batas audit vs eksekusi, dan *Definition of Done*.
+1. [`rules.md`](./rules.md) — disiplin kerja, batas audit vs eksekusi, dan *Definition of Done*.
 2. [`prd.md`](./prd.md) — tujuan bisnis, fakta resmi klien, status data `TBD`, Non-Goals, dan Acceptance Criteria.
 3. [`design.md`](./design.md) — hasil inspeksi rujukan `senyumdentalcare.com`, sistem warna hijau tosca `oklch()`, tipografi 2+1, ornamen, *macrostructure*, dan aturan mobile.
 4. [`architecture.md`](./architecture.md) — stack teknis, pohon folder, *gotcha* Next.js SSG + Tailwind v4, SEO lokal, performa, dan integrasi eksternal.
@@ -21,7 +21,7 @@ Sebelum menulis atau memodifikasi kode, baca dokumen berikut sesuai urutan:
 Jika ditemukan perbedaan instruksi antar file atau default bawaan model, urutan prioritas dari tertinggi ke terendah adalah:
 
 1. Instruksi langsung terbaru dari pemilik proyek (Tuan).
-2. `rules.md` (aturan keras kejujuran data dan keamanan repositori).
+2. `rules.md` (disiplin kerja dan keamanan repositori).
 3. `schema.md` (bentuk data, nullability, dan nilai `TBD`).
 4. `prd.md` (ruang lingkup, Non-Goals, dan fakta bisnis).
 5. `design.md` (token visual, layout, dan larangan *AI slop*).

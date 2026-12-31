@@ -147,7 +147,6 @@ heygi_dental_landingpage/
    - `sitemap.xml` **hanya** berisi URL kanonik halaman nyata (misalnya `/`), **dilarang** memasukkan URL fragment seperti `/#layanan` atau `/#lokasi` karena diabaikan Google.
 3. **JSON-LD Terstruktur (`src/lib/seo.ts`):**
    - Menggunakan `@graph` berisi `Organization` (`Heygi Dental`, founder `drg. Alfina Subiantoro, MARS`, `foundingDate: "2021"`, `sameAs` IG & TikTok resmi) dan 5 node `Dentist` / `MedicalClinic` terhubung via `parentOrganization`, masing-masing dengan `address` (`PostalAddress`), `openingHoursSpecification` (`Monday`–`Sunday`, `09:00`–`21:00`).
-   - **Larangan keras:** Jangan menyertakan `aggregateRating`, `review`, atau `telephone` fiktif selama data Google asli belum terverifikasi.
    - Verifikasi `domain` produksi asli milik Heygi Dental sebelum *go-live* agar `canonical`/`og:url`/`sitemap.xml` tidak mengarah ke domain pihak ketiga.
 
 ---

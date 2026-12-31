@@ -1,5 +1,4 @@
-type EventName =
-  "click_whatsapp_mindoc" | "click_google_maps" | "select_branch_tab";
+type EventName = "click_whatsapp_mindoc" | "click_google_maps" | "select_branch_tab";
 type Payload = { branchId?: string; serviceId?: string };
 
 declare global {

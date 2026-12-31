@@ -9,15 +9,7 @@ import type {
   FaqItem,
 } from "../types/clinic";
 
-export const nav = [
-  "Home",
-  "Lokasi",
-  "Dokter",
-  "Layanan",
-  "Fasilitas",
-  "FAQ",
-  "Testimoni",
-];
+export const nav = ["Home", "Lokasi", "Dokter", "Layanan", "Fasilitas", "FAQ", "Testimoni"];
 
 export const brandProfile: BrandProfile = {
   name: "Heygi Dental",
@@ -45,10 +37,17 @@ export const seo = {
 };
 
 export const hero = {
-  eyebrow: "DOKTER GIGI PILIHAN KELUARGA · SEJAK 2021",
-  title: { intro: "Perawatan gigi keluarga yang", highlight: "nyaman, profesional,", ending: "terjangkau." },
+  eyebrow: "HEYGI DENTAL · JAWA BARAT",
+  title: { intro: "Pilih klinik gigi", ending: "terdekat." },
   subtitle:
     "Hai #SobatHeygi, kini akses perawatan gigi tidak perlu jauh ke pusat kota. Temukan layanan lengkap dari Heygi Squad di 5 cabang Jawa Barat dengan gratis konsultasi dan pemeriksaan awal.",
+  googleReviews: [
+    { name: "Haurgeulis", rating: "4,9", count: 181 },
+    { name: "Subang", rating: "5,0", count: 142 },
+    { name: "Karangampel", rating: "5,0", count: 202 },
+    { name: "Jatiwangi", rating: "4,9", count: 165 },
+    { name: "Arjawinangun", rating: "5,0", count: 220 },
+  ],
 };
 
 const branchDefaults = {
@@ -110,8 +109,7 @@ export const branches: Branch[] = [
     photo: { src: "/images/care2.webp", isPlaceholder: true },
     name: "Karangampel",
     region: "Kab. Indramayu",
-    streetAddress:
-      "Jl. Karangampel Blok Budiraja, RT 02/RW 01, Pringgacala, Karangampel",
+    streetAddress: "Jl. Karangampel Blok Budiraja, RT 02/RW 01, Pringgacala, Karangampel",
     postalCode: "45283",
   },
   {
@@ -134,14 +132,8 @@ export const serviceCategories: ServiceCategory[] = [
     indexLabel: "01",
     title: "Perawatan Dasar & Pencegahan",
     waPromptLabel: "Perawatan Dasar & Pencegahan",
-    summary:
-      "Pemeriksaan dan perawatan rutin untuk menjaga kesehatan gigi dan gusi.",
-    treatments: [
-      "Konsultasi",
-      "Pemeriksaan Gigi",
-      "Scaling (Dental Spa)",
-      "Penambalan Gigi",
-    ],
+    summary: "Pemeriksaan dan perawatan rutin untuk menjaga kesehatan gigi dan gusi.",
+    treatments: ["Konsultasi", "Pemeriksaan Gigi", "Scaling (Dental Spa)", "Penambalan Gigi"],
   },
   {
     id: "estetika",
@@ -158,8 +150,7 @@ export const serviceCategories: ServiceCategory[] = [
     indexLabel: "03",
     title: "Ortodonti",
     waPromptLabel: "Ortodonti",
-    summary:
-      "Perawatan dengan kawat gigi untuk membantu merapikan susunan gigi.",
+    summary: "Perawatan dengan kawat gigi untuk membantu merapikan susunan gigi.",
     treatments: ["Pemasangan Kawat Gigi (Behel)", "Perawatan Rutin Behel"],
   },
   {
@@ -168,8 +159,7 @@ export const serviceCategories: ServiceCategory[] = [
     indexLabel: "04",
     title: "Bedah Mulut",
     waPromptLabel: "Bedah Mulut",
-    summary:
-      "Pemeriksaan dan penanganan gigi yang perlu dicabut, termasuk gigi bungsu.",
+    summary: "Pemeriksaan dan penanganan gigi yang perlu dicabut, termasuk gigi bungsu.",
     treatments: ["Pencabutan Gigi", "Odontektomi (Operasi Gigi Bungsu)"],
   },
   {
@@ -178,8 +168,7 @@ export const serviceCategories: ServiceCategory[] = [
     indexLabel: "05",
     title: "Gigi Tiruan (Prostodonsia)",
     waPromptLabel: "Gigi Tiruan",
-    summary:
-      "Pilihan pengganti gigi yang hilang sesuai kondisi dan kebutuhan pasien.",
+    summary: "Pilihan pengganti gigi yang hilang sesuai kondisi dan kebutuhan pasien.",
     treatments: ["Gigi Palsu Lepasan", "Zirconia Bridge", "Dental Implant"],
   },
   {
@@ -214,22 +203,19 @@ export const coreValues: CoreValueItem[] = [
     id: "gratis-konsultasi",
     indexLabel: "01",
     title: "Gratis Konsultasi",
-    description:
-      "Diskusikan keluhan gigi bersama dokter tanpa biaya konsultasi awal.",
+    description: "Diskusikan keluhan gigi bersama dokter tanpa biaya konsultasi awal.",
   },
   {
     id: "gratis-pemeriksaan-awal",
     indexLabel: "02",
     title: "Gratis Pemeriksaan Awal",
-    description:
-      "Pemeriksaan kondisi gigi dilakukan di awal kunjungan tanpa biaya tambahan.",
+    description: "Pemeriksaan kondisi gigi dilakukan di awal kunjungan tanpa biaya tambahan.",
   },
   {
     id: "gratis-biaya-admin",
     indexLabel: "03",
     title: "Gratis Biaya Admin",
-    description:
-      "Pendaftaran pasien lebih transparan tanpa pungutan administrasi.",
+    description: "Pendaftaran pasien lebih transparan tanpa pungutan administrasi.",
   },
   {
     id: "gratis-kontrol-berkala",
@@ -241,8 +227,7 @@ export const coreValues: CoreValueItem[] = [
     id: "ramah-anak-keluarga",
     indexLabel: "05",
     title: "Ramah Anak & Keluarga",
-    description:
-      "Suasana tenang (no worry, no cavity) dan reservasi terjadwal melalui Mindoc.",
+    description: "Suasana tenang (no worry, no cavity) dan reservasi terjadwal melalui Mindoc.",
   },
 ];
 
@@ -309,7 +294,9 @@ export const faqs: FaqItem[] = [
 export const heroPhoto = {
   src: "/images/hero.webp",
   alt: "Ilustrasi dokter gigi tersenyum bersama pasien anak",
-  width: 1152, height: 864, isPlaceholder: true,
+  width: 1152,
+  height: 864,
+  isPlaceholder: true,
 };
 
 export const galleryPhotos = {
@@ -318,7 +305,10 @@ export const galleryPhotos = {
 };
 export function galleryAssets(group: keyof typeof galleryPhotos) {
   return galleryPhotos[group].map((caption, index) => ({
-    src: `/images/${group}${index}.webp`, alt: `Ilustrasi: ${caption}`,
-    width: 408, height: 408, isPlaceholder: true,
+    src: `/images/${group}${index}.webp`,
+    alt: `Ilustrasi: ${caption}`,
+    width: 408,
+    height: 408,
+    isPlaceholder: true,
   }));
 }

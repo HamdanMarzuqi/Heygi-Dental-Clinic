@@ -1,5 +1,4 @@
-export type BranchId =
-  "haurgeulis" | "arjawinangun" | "jatiwangi" | "karangampel" | "subang";
+export type BranchId = "haurgeulis" | "arjawinangun" | "jatiwangi" | "karangampel" | "subang";
 
 export type ServiceCategoryId =
   | "dasar-pencegahan"

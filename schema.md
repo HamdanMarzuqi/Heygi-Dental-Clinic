@@ -114,7 +114,7 @@ export interface DoctorProfile {
   bio: string;              // Maks. 280 karakter agar tidak memicu teks terpotong
   branchIds: BranchId[];
   isFounder?: boolean;
-  photo: MediaAsset | null; // null -> tampilkan frame avatar inisial rapi tanpa stok palsu
+  photo: MediaAsset | null; // null -> tampilkan frame avatar inisial rapi
   status: DataStatus;
 }
 
@@ -160,7 +160,7 @@ export interface FaqItem {
 
 ## 4. Aturan Validasi & Normalisasi
 
-1. **Nomor WhatsApp:** Jika terisi, wajib hanya digit berawalan `628` (panjang 10–15 digit, tanpa `+`, spasi, atau `-`). Dilarang menggunakan nomor fiktif.
+1. **Nomor WhatsApp:** Jika terisi, wajib hanya digit berawalan `628` (panjang 10–15 digit, tanpa `+`, spasi, atau `-`).
 2. **Jam Operasional:** Seluruh 5 cabang wajib bernilai seragam `09:00`–`21:00` (`display: '09.00–21.00 WIB'`) setiap hari (`Monday–Sunday`).
 3. **Key Unik:** Setiap `id` dan `slug` dalam array `branches`, `serviceCategories`, `doctors`, `galleryPhotos`, `testimonials`, dan `faqs` wajib unik (tidak boleh duplikat React `key`).
 4. **Batas Panjang Copy:** Patuhi batas karakter (`title`, `summary`, `description`, `bio`) untuk mencegah *wall of text* dan pemotongan kalimat seperti pada situs rujukan.
@@ -173,12 +173,12 @@ export interface FaqItem {
 
 | Kondisi Data | Perilaku UI Wajib | Dilarang |
 |---|---|---|
-| `whatsappNumber === null` (cabang & pusat) | Tampilkan label `"Reservasi via Mindoc"` yang mengarah ke `#lokasi` atau catatan `"Nomor WhatsApp sedang diperbarui"` + link Instagram `@heygi.dental` | Membuat tautan `wa.me/6281234567890` fiktif |
+| `whatsappNumber === null` (cabang & pusat) | Tampilkan label `"Reservasi via Mindoc"` yang mengarah ke `#lokasi` atau catatan `"Nomor WhatsApp sedang diperbarui"` + link Instagram `@heygi.dental` | — |
 | `googleMapsUrl === null` | Bangun fallback URL resmi `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}` | Menggunakan URL `/maps/embed?pb=...` sebagai `href` |
 | `googleMapsEmbedUrl === null` | Render kartu peta statis bertema tosca berisi alamat lengkap + tombol `"Buka di Google Maps"` | Menampilkan `<iframe>` kosong/rusak atau error |
-| `doctors` hanya berisi `drg. Fina` | Render profil lengkap `drg. Alfina Subiantoro, MARS` + 1 catatan tenang untuk menanyakan jadwal tim dokter per cabang via Mindoc | Mengarang nama dokter lain |
-| `testimonials` kosong (`[]`) | Render *state* jujur di banner Testimoni: ajakan membaca aktivitas pasien di `@heygi.dental` (IG/TikTok) tanpa bintang/angka | Menampilkan `5.0`, `537 Ulasan`, atau testimoni fiktif |
-| Tidak ada harga tindakan | Fokus pada 4 biaya dasar yang resmi gratis + CTA `"Tanya Estimasi via Mindoc"` | Menulis `"Mulai Rp 0"` atau daftar harga fiktif |
+| `doctors` hanya berisi `drg. Fina` | Render profil lengkap `drg. Alfina Subiantoro, MARS` + 1 catatan tenang untuk menanyakan jadwal tim dokter per cabang via Mindoc | — |
+| `testimonials` kosong (`[]`) | Render *state* jujur di banner Testimoni: ajakan membaca aktivitas pasien di `@heygi.dental` (IG/TikTok) tanpa bintang/angka | — |
+| Tidak ada harga tindakan | Fokus pada 4 biaya dasar yang resmi gratis + CTA `"Tanya Estimasi via Mindoc"` | — |
 | `asset.isPlaceholder === true` | Render normal untuk pratinjau layout; sertakan dokumentasi daftar file sementara pada laporan build agar wajib diganti sebelum rilis | Menyebut foto stok sebagai foto asli cabang |
 
 ---

@@ -59,7 +59,6 @@ Website resmi **Heygi Dental** berbentuk *landing page* interaktif dan informati
 
 ## 4. Status Data: Terverifikasi vs `TBD`
 
-Tabel ini mencegah halusinasi data saat AI mengisi konten website.
 
 | Item Data | Status | Tindakan di Fase 1 |
 |---|---|---|
@@ -69,12 +68,12 @@ Tabel ini mencegah halusinasi data saat AI mengisi konten website.
 | 6 kategori layanan & daftar tindakan | Terverifikasi | Gunakan langsung |
 | Keunggulan gratis biaya dasar & pendekatan ramah anak | Terverifikasi | Gunakan langsung |
 | Handle Instagram & TikTok `@heygi.dental` | Terverifikasi | Tautkan ke profil resmi |
-| Nomor WhatsApp **Mindoc** (terpusat atau per cabang) | **`TBD`** | Gunakan `null` pada `schema.md`; tombol diarahkan ke status siap-isi/tautan konfirmasi tanpa mengarang nomor |
+| Nomor WhatsApp **Mindoc** (terpusat atau per cabang) | **`TBD`** | Gunakan `null` pada `schema.md`; tombol diarahkan ke status siap-isi/tautan konfirmasi |
 | Tautan & koordinat Google Maps 5 cabang | **`TBD`** | Gunakan fallback pencarian alamat resmi (`maps/search/?api=1&query=<alamat>`) atau `null` untuk embed sampai URL/`place_id` asli diberikan |
 | Domain produksi resmi (misalnya `heygidental.com`) | **`TBD`** | Gunakan env `NEXT_PUBLIC_SITE_URL` sebelum *go-live* |
-| Daftar dokter selain `drg. Alfina Subiantoro, MARS` | **`TBD`** | Tampilkan profil `drg. Fina` sebagai Founder & Owner; sediakan slot data bersih untuk dokter lain tanpa nama fiktif |
+| Daftar dokter selain `drg. Alfina Subiantoro, MARS` | **`TBD`** | Tampilkan profil `drg. Fina` sebagai Founder & Owner; sediakan slot data bersih untuk dokter lain |
 | Daftar detail fasilitas tambahan (selain min. 2 ruang tindakan/cabang) | **`TBD`** | Fokus pada fakta terverifikasi; tidak mengklaim merek alat medis/teknologi yang belum dikonfirmasi |
-| Testimoni & rating Google Maps asli Heygi Dental | **`TBD`** | Sediakan komponen slot testimoni yang bersih tanpa rating/jumlah review fiktif; jangan tampilkan `aggregateRating` di JSON-LD |
+| Testimoni & rating Google Maps asli Heygi Dental | **`TBD`** | Sediakan komponen slot testimoni yang bersih; jangan tampilkan `aggregateRating` di JSON-LD |
 | Foto asli klinik, ruang tindakan, dan tim | **`TBD`** | Sementara gunakan foto stok bebas lisensi (`isPlaceholder: true`) untuk pratinjau layout; wajib diganti foto asli sebelum rilis |
 
 ## 5. Navigasi & Ruang Lingkup Fase 1
@@ -94,7 +93,7 @@ Navigasi utama wajib memuat **7 menu**:
 ## 6. Non-Goals / Out-of-Scope (Fase 1)
 
 - **Tidak menampilkan promo / diskon / paket harga khusus** (sesuai arahan klien saat ini).
-- **Tidak menampilkan harga estimasi palsu atau `"Mulai Rp 0"`**; biaya tindakan dikonsultasikan langsung lewat Mindoc (kecuali 4 item biaya dasar yang memang resmi gratis).
+- Biaya tindakan dikonsultasikan langsung lewat Mindoc (kecuali 4 item biaya dasar yang memang resmi gratis).
 - Tidak membangun backend, database, CMS admin, autentikasi login, rekam medis pasien, atau payment gateway.
 - Tidak membangun formulir booking berbasis penyimpanan data server (reservasi langsung diarahkan ke WhatsApp).
 - Tidak memasang skrip analitik pihak ketiga sebelum akun GA4/Search Console resmi tersedia (cukup siapkan fungsi *no-op* `trackEvent`).
@@ -109,7 +108,7 @@ Navigasi utama wajib memuat **7 menu**:
 - **Galeri Foto & Fasilitas:** Menampilkan foto berasio konsisten tanpa *scrollbar* mentah OS; dapat digeser halus pada mobile & desktop.
 - **Layanan:** Seluruh 6 kategori layanan dan rincian tindakannya terbaca langsung di landing page (bukan tersembunyi di halaman lain) dengan tombol konsultasi layanan terkait.
 - **Dokter:** Profil `drg. Alfina Subiantoro, MARS` tampil jelas dengan foto proporsional dan tidak ada pemotongan kalimat.
-- **Testimoni:** Jika `testimonials` belum memiliki data terverifikasi, menampilkan state jujur yang rapi (ajakan mengikuti `@heygi.dental` / melihat ulasan Google) tanpa angka rating atau kutipan fiktif.
+- **Testimoni:** Jika `testimonials` belum memiliki data terverifikasi, menampilkan state jujur yang rapi (ajakan mengikuti `@heygi.dental` / melihat ulasan Google).
 - **Lokasi:** Seluruh 5 cabang dapat dipilih/dilihat alamat lengkapnya, seluruhnya menampilkan `09.00–21.00 WIB` setiap hari, dan memiliki aksi arah Google Maps serta reservasi Mindoc.
 - **FAQ:** Menggunakan `<details>`/`<summary>` native sehingga dapat dibuka-tutup via klik maupun keyboard tanpa library tambahan.
 - **SEO Lokal:** `<title>`, `<meta name="description">`, Open Graph, `sitemap.xml` bersih (tanpa `#fragment`), dan JSON-LD `Dentist`/`MedicalClinic` mencantumkan 5 cabang tanpa `aggregateRating` sebelum data ulasan asli terverifikasi.

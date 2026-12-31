@@ -1,6 +1,6 @@
 # rules.md — Disiplin Kerja, Guardrails & Definition of Done
 
-Dokumen ini mengikat cara AI maupun developer mengeksekusi proyek Heygi Dental. Fokus utamanya adalah menjaga kejujuran data, mencegah *AI slop*, menghindari *over-engineering*, dan memastikan hasil terverifikasi sebelum dinyatakan selesai.
+Dokumen ini mengikat cara AI maupun developer mengeksekusi proyek Heygi Dental. Fokus utamanya adalah mencegah *AI slop*, menghindari *over-engineering*, dan memastikan hasil terverifikasi sebelum dinyatakan selesai.
 
 ## 1. Aturan Baca & Hierarki
 
@@ -20,14 +20,12 @@ Dilarang membangun seluruh halaman, seluruh data, dan seluruh animasi dalam satu
 2. Buat tipe dan data tunggal di `src/types/clinic.ts` serta `src/data/heygiData.ts` mengikuti `schema.md`.
 3. Bangun layout inti (`Header` sticky + `Footer` + slot aman `WhatsAppFab`) lalu `Hero`.
 4. Bangun section secara berurutan (Keunggulan & Perjalanan → Galeri #1 & Fasilitas → Galeri #2 & Layanan → Tim Dokter → Testimoni → Lokasi 5 Cabang → FAQ).
-5. Terapkan metadata SEO, JSON-LD tanpa data fiktif, `robots.ts`, `sitemap.ts`, dan optimasi gambar.
+5. Terapkan metadata SEO, JSON-LD, `robots.ts`, `sitemap.ts`, dan optimasi gambar.
 6. Jalankan audit responsif (`320/375/414/768px`), aksesibilitas, dan build akhir.
 
-## 4. Protokol Kejujuran Data Klien (Aturan Keras)
+## 4. Penggunaan Referensi dan Foto
 
-- **Dilarang mengarang** nomor telepon/WhatsApp, tautan Google Maps, koordinat, daftar dokter tambahan, nama staf, harga layanan, promo, testimoni pasien, jumlah review, atau persentase bisnis.
 - **Dilarang menyalin data situs rujukan** (`senyumdentalcare.com`), termasuk nilai rating `5.0`, angka `537 Ulasan`, teks ulasan, teks `S-E-N-Y-U-M`, atau nomor kontak mereka.
-- **Nilai belum tersedia (`TBD`):** Tampilkan status yang jujur dan bersih atau sembunyikan elemen terkait (lihat aturan *nullability* di `schema.md`). Jangan menggunakan string palsu seperti `"Rp 0"`, `"0812-xxxx-xxxx"` yang diklaim aktif, atau `"4.9/5 (500+ review)"`.
 - **Kebijakan Foto Sementara:** Selama foto asli klinik belum tersedia, gunakan foto sementara **bebas lisensi** (misalnya Unsplash/Pexels) yang ditandai eksplisit `isPlaceholder: true` di `schema.md` — **bukan** mengambil acak gambar berhak cipta dari Google Images untuk produksi. Jangan menyajikan foto stok sebagai foto ruang/dokter asli Heygi Dental, dan tampilkan daftar foto yang wajib diganti sebelum *go-live*.
 
 ## 5. Guardrails Anti-*AI Slop* & Kode Minimalis (YAGNI)

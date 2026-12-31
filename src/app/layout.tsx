@@ -1,5 +1,5 @@
-﻿import type { Metadata } from "next";
-import "@fontsource-variable/bricolage-grotesque/index.css";
+import type { Metadata } from "next";
+import "@fontsource-variable/manrope/index.css";
 import "@fontsource-variable/plus-jakarta-sans/index.css";
 import "@fontsource-variable/jetbrains-mono/index.css";
 import "./globals.css";
@@ -30,4 +30,3 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     </html>
   );
 }
-
