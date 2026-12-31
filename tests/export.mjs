@@ -73,8 +73,9 @@ assert.match(catalog, /<dialog\b/);
 const profile = page.split('id="dokter"')[1].split("</section>")[0];
 assert.equal(profile.match(/<h2\b/g)?.length, 1);
 assert.match(profile, /drg\. Alfina Subiantoro, MARS/);
-assert.equal(profile.match(/class="doctorCard"/g)?.length, 1);
-assert.doesNotMatch(profile, /Profil contoh|\/doctors\/demo-/);
+assert.equal(profile.match(/class="doctorCard"/g)?.length, 8);
+assert.equal(profile.match(/Profil contoh/g)?.length, 7);
+assert.match(profile, /contoh fiktif/);
 assert.match(profile, /care0\.webp/);
 assert.ok(existsSync("out/images/enamel-pattern.svg"));
 assert.ok(page.includes('id="fasilitas" class="facilities"'));
@@ -98,7 +99,7 @@ for (const code of ["45264", "45162", "45454", "45283", "41211"]) {
 }
 assert.equal(new Set([...locations.matchAll(/<img [^>]*src="([^"]+)"/g)].map((m) => m[1])).size, 5);
 assert.equal(locations.match(/09.00–21.00 WIB/g)?.length, 5);
-assert.doesNotMatch(page, /Contoh fiktif|Cerita simulasi/);
+assert.equal(page.match(/Contoh fiktif/g)?.length, 4);
 assert.doesNotMatch(locations, /href="[^"]*maps\/search[^>]*>Lihat ulasan/);
 
 console.log("Static landing page checks passed");

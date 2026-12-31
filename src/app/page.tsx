@@ -71,7 +71,9 @@ const articles = [
 ];
 
 export default async function Page() {
-  const preview = process.env.NODE_ENV === "development";
+  // Data contoh berlabel (7 dokter + ulasan fiktif) ikut tampil di produksi.
+  // Set NEXT_PUBLIC_PREVIEW=false saat build untuk menyembunyikannya.
+  const preview = process.env.NEXT_PUBLIC_PREVIEW !== "false";
   const examples = preview ? (await import("../data/demoReviews")).samples : undefined;
   const team = [
     { name: doctors[0].name, focus: doctors[0].role },
@@ -263,10 +265,10 @@ export default async function Page() {
             </Reveal>
             <ul className="doctorGrid">
               {team.map((doctor, index) => {
-                const photo = preview
-                  ? `/images/doctors/demo-${index + 1}.webp`
-                  : "/images/care0.webp";
-                const hasPhoto = !preview || existsSync(`public${photo}`);
+                const founder = index === 0;
+                const photo =
+                  preview && !founder ? `/images/doctors/demo-${index}.webp` : "/images/care0.webp";
+                const hasPhoto = founder || existsSync(`public${photo}`);
                 return (
                   <Reveal
                     as="li"
