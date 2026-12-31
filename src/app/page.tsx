@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import Image from "next/image";
 import {
   ArrowRight,
+  ArrowUpRight,
   Clock3,
   MapPin,
   Star,
@@ -30,6 +31,45 @@ import { Gallery, Locations, Contact, Brand } from "./interactive";
 
 const icons = [Stethoscope, ClipboardCheck, CalendarCheck, CircleCheck, Heart];
 import { Treatments } from "./showcase";
+const articles = [
+  {
+    image: "damping-1",
+    category: "Gigi anak",
+    title: "Bikin anak betah menyikat gigi",
+    summary: "Coba lagu dua menit dan beri anak kesempatan memilih sikatnya sendiri.",
+  },
+  {
+    image: "periksa-1",
+    category: "Pencegahan",
+    title: "Apa yang terjadi saat scaling?",
+    summary: "Kenali cara dokter membersihkan karang gigi di sepanjang garis gusi.",
+  },
+  {
+    image: "behel-1",
+    category: "Ortodonti",
+    title: "Cara membersihkan sela behel",
+    summary: "Sikat kecil bisa membantu menjangkau sisa makanan di balik kawat.",
+  },
+  {
+    image: "bleaching-1",
+    category: "Kebiasaan",
+    title: "Kopi dan warna gigi, apa kaitannya?",
+    summary: "Kenali penyebab noda kopi dan cara sederhana merawat senyum setelahnya.",
+  },
+  {
+    image: "konsultasi-1",
+    category: "Konsultasi",
+    title: "Gigi ngilu saat minum es?",
+    summary: "Catat kapan rasa ngilu muncul dan berapa lama bertahan sebelum konsultasi.",
+  },
+  {
+    image: "periksa-0",
+    category: "Kunjungan",
+    title: "Kapan perlu periksa gigi lagi?",
+    summary: "Jarak antarkunjungan bisa berbeda. Ini yang dipertimbangkan dokter gigi.",
+  },
+];
+
 export default async function Page() {
   const preview = process.env.NODE_ENV === "development";
   const examples = preview ? (await import("../data/demoReviews")).samples : undefined;
@@ -273,6 +313,28 @@ export default async function Page() {
           </div>
         </section>
         <Locations examples={examples} />
+        <section id="artikel" aria-labelledby="artikel-title">
+          <Reveal className="articleHeading">
+            <small>Artikel　/　Heygi Dental</small>
+            <h2 id="artikel-title">Catatan sehat untuk senyummu</h2>
+          </Reveal>
+          <div className="articleGrid">
+            {articles.map(({ image, category, title, summary }, index) => (
+              <Reveal as="article" className="articleCard" key={image} delay={(index % 3) * 0.07}>
+                <Image src={`/images/treatments/${image}.webp`} width={640} height={360} alt="" />
+                <div>
+                  <small>{category}</small>
+                  <h3>{title}</h3>
+                  <p>{summary}</p>
+                  {/* ponytail: Aktifkan tautan setelah halaman artikel tersedia. */}
+                  <button type="button" disabled>
+                    Baca selengkapnya <ArrowUpRight aria-hidden="true" size={17} />
+                  </button>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </section>
         <section id="faq" className="band">
           <div className="wrap split pad">
             <Reveal>

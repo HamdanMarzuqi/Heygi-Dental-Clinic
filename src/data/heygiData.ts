@@ -27,7 +27,7 @@ export const brandProfile: BrandProfile = {
     tiktokHandle: "@heygi.dental",
     tiktokUrl: "https://www.tiktok.com/@heygi.dental",
   },
-  centralWhatsappNumber: null,
+  centralWhatsappNumber: "6281337739191",
 };
 
 export const seo = {
@@ -263,7 +263,7 @@ export const faqs: FaqItem[] = [
     id: "reservasi",
     question: "Bagaimana cara melakukan reservasi agar tidak mengantre lama?",
     answer:
-      "Pilih cabang terdekat dan tanyakan jadwal kepada Mindoc. Jika nomor WhatsApp belum tersedia di halaman ini, hubungi @heygi.dental melalui Instagram untuk meminta kontak cabang.",
+      "Tekan tombol Reservasi WhatsApp, lalu beri tahu Mindoc cabang pilihan dan jadwal kunjungan Anda.",
   },
   {
     id: "jam-buka",

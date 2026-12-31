@@ -2,7 +2,7 @@
 import Reveal from "../components/Reveal";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion, MotionConfig } from "motion/react";
+import { MotionConfig } from "motion/react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -72,8 +72,8 @@ export function Contact({
 }
 export function Shell({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false),
-    [active, setActive] = useState("home"),
-    [show, setShow] = useState(false);
+    [active, setActive] = useState("home");
+  const reservationUrl = buildWhatsAppUrl();
   const toggle = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll("main section[id]")).reverse();
@@ -83,7 +83,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
       const boundary = innerHeight * 0.32;
       const current = sections.find((section) => section.getBoundingClientRect().top < boundary);
       setActive(current?.id ?? "home");
-      setShow(scrollY > innerHeight);
     };
     const scheduleUpdate = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -153,10 +152,33 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </div>
       </header>
       {children}
-      {show && buildWhatsAppUrl() && (
-        <motion.div className="fab" initial={{ y: 12 }} animate={{ y: 0 }}>
-          <Contact style="btn" />
-        </motion.div>
+      {!open && reservationUrl && (
+        <a
+          className="fab"
+          href={reservationUrl}
+          aria-label="Reservasi WhatsApp"
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => trackEvent("click_whatsapp_mindoc", {})}
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="26"
+            height="26"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+          >
+            <path d="M4 17a10 10 0 1 1 4 4l-6 1z" />
+            <path
+              fill="currentColor"
+              stroke="none"
+              d="M7 6Q4 9 10 15T18 16L18 15L14 13L13 15Q10 14 9 11L11 10L9 6Z"
+            />
+          </svg>
+          <span>Reservasi WhatsApp</span>
+        </a>
       )}
     </MotionConfig>
   );

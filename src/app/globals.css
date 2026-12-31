@@ -977,11 +977,128 @@ body:has(.fab) .footerBase {
     width: 100%;
   }
 }
+#artikel {
+  background: var(--paper);
+  color: var(--ink);
+  padding: clamp(40px, 5vw, 76px) 5%;
+}
+.articleHeading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+#artikel small {
+  font: 600 11px var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--marine);
+}
+.articleHeading h2 {
+  font: 800 clamp(30px, 3.6vw, 48px) / 1.12 var(--display);
+  letter-spacing: -0.05em;
+  margin: 10px auto;
+  text-wrap: balance;
+}
+.articleGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 1200px;
+  margin: auto;
+}
+.articleCard {
+  overflow: hidden;
+  border-radius: 22px;
+  background: white;
+  display: flex;
+  flex-direction: column;
+}
+.articleCard img {
+  width: 100%;
+  height: 158px;
+  object-fit: cover;
+}
+.articleCard div {
+  padding: 20px;
+  display: flex;
+  align-items: start;
+  flex-direction: column;
+  flex: 1;
+}
+.articleCard h3 {
+  font: 800 22px/1.2 var(--display);
+  letter-spacing: -0.035em;
+  margin: 8px 0;
+  text-wrap: balance;
+}
+.articleCard p {
+  font: 14px/1.55 var(--body);
+  margin: 0 0 18px;
+}
+.articleCard button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  color: var(--accent);
+  font: 750 14px var(--body);
+  cursor: default;
+}
+/* ponytail: pakai `translate`, bukan `transform` — inline transform milik motion menimpa class */
+@media (prefers-reduced-motion: no-preference) {
+  .doctorCard,
+  .articleCard {
+    transition:
+      translate 0.35s var(--ease-out),
+      box-shadow 0.35s var(--ease-out);
+  }
+  /* :hover tanpa media query — sentuhan tap di ponsel juga memicu :hover */
+  .doctorCard:hover,
+  .articleCard:hover {
+    translate: 0 -6px;
+    box-shadow: 0 18px 38px oklch(20% 0.06 253 / 0.24);
+  }
+}
 .fab {
   position: fixed;
-  bottom: 18px;
-  right: 18px;
-  z-index: 40;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  right: calc(18px + env(safe-area-inset-right));
+  z-index: 35;
+  background: #087855;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 21px;
+  border-radius: 50px;
+  box-shadow: 0 6px 20px #003c3533;
+  font: 700 14px var(--body);
+  border: 2px solid white;
+}
+.fab:hover {
+  background: #065f44;
+  color: white;
+}
+@media (max-width: 970px) {
+  .articleGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .articleGrid {
+    grid-template-columns: 1fr;
+  }
+  .fab span {
+    display: none;
+  }
+  .fab {
+    padding: 13px;
+    right: calc(12px + env(safe-area-inset-right));
+  }
+}
+@media print {
+  .fab {
+    display: none;
+  }
 }
 @media (max-width: 1050px) {
   .toggle {
